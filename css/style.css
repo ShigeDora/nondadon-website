@@ -275,8 +275,8 @@ body::before {
 .ask-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
 .ask { padding: 1.4em 0 .6em; border-top: 1px solid var(--line); }
 .ask h4 { font-family: var(--f-serif); font-size: 1.12rem; margin: 0 0 .4em; }
-.ask h4 .soon { margin-left: .6em; font-family: var(--f-sans); font-size: .78rem; font-weight: 700; color: var(--amber); white-space: nowrap; }
 .ask p { color: var(--ink-2); font-size: .97rem; }
+.ask .ask-link { margin: 1em 0 .4em; }
 .ask-note { margin: 1.6em 0 1.8em; text-align: center; color: var(--ink-2); }
 @media (max-width: 640px) { .ask-grid { grid-template-columns: 1fr; } }
 
@@ -313,6 +313,18 @@ body::before {
 .news-list .news-body { display: block; color: var(--ink-2); font-size: .94rem; margin-top: .2em; }
 .news-list .news-empty { display: block; color: var(--ink-2); }
 @media (max-width: 560px) { .news-list li { grid-template-columns: 1fr; gap: 2px; } }
+.news-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 1.8em; }
+.news-pager[hidden] { display: none; }
+.news-pager button {
+  min-width: 2.6em; height: 2.6em; padding: 0 .9em;
+  font: inherit; font-size: .92rem; font-weight: 700; line-height: 1;
+  color: var(--plum); background: transparent;
+  border: 2px solid var(--plum); border-radius: 999px; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.news-pager button:hover:not(:disabled),
+.news-pager button[aria-current="page"] { background: var(--plum); color: var(--plum-ink); }
+.news-pager button:disabled { opacity: .35; cursor: default; }
 
 /* ---------- メンバー ---------- */
 .members { background: var(--mist); }
